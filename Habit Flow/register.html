@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — HabitFlow</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="landing.html" class="nav-logo">
+      <span class="nav-logo-icon">◈</span>
+      Habit<span class="nav-logo-accent">Flow</span>
+    </a>
+    <div class="nav-links">
+      <span style="font-size:0.8rem;color:var(--text-faint)">Already have an account?</span>
+      <a href="login.html" class="nav-link outline">Log in</a>
+    </div>
+  </nav>
+
+  <!-- FORM PAGE -->
+  <div class="form-page">
+    <div class="form-card">
+
+      <span class="form-badge">New Account</span>
+      <h1 class="form-title">Create your account</h1>
+      <p class="form-sub">Start tracking your habits in under a minute.</p>
+
+      <!-- Alert -->
+      <div class="form-alert" id="formAlert"></div>
+
+      <!-- Form -->
+      <form id="registerForm" novalidate>
+
+        <!-- Name Row -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div class="field-group">
+            <label class="field-label" for="firstName">First name</label>
+            <input class="field-input" id="firstName" type="text" placeholder="Alex" autocomplete="given-name"/>
+            <span class="field-error" id="firstNameErr">Enter your first name.</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="lastName">Last name</label>
+            <input class="field-input" id="lastName" type="text" placeholder="Morgan" autocomplete="family-name"/>
+            <span class="field-error" id="lastNameErr">Enter your last name.</span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field-group">
+          <label class="field-label" for="email">Email address</label>
+          <input class="field-input" id="email" type="email" placeholder="you@example.com" autocomplete="email"/>
+          <span class="field-error" id="emailErr">Enter a valid email address.</span>
+        </div>
+
+        <!-- Username -->
+        <div class="field-group">
+          <label class="field-label" for="username">Username</label>
+          <input class="field-input" id="username" type="text" placeholder="habitpro_2025" autocomplete="username"/>
+          <span class="field-error" id="usernameErr">Username must be 3–20 characters, letters and numbers only.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label class="field-label" for="password">Password</label>
+          <div class="pw-wrap">
+            <input class="field-input" id="password" type="password" placeholder="Min. 8 characters" autocomplete="new-password"/>
+            <button type="button" class="pw-toggle" id="pwToggle1">SHOW</button>
+          </div>
+          <div class="strength-row" id="strengthRow">
+            <div class="strength-seg" id="seg1"></div>
+            <div class="strength-seg" id="seg2"></div>
+            <div class="strength-seg" id="seg3"></div>
+            <div class="strength-seg" id="seg4"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel"></span>
+          <span class="field-error" id="passwordErr">Password must be at least 8 characters.</span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field-group">
+          <label class="field-label" for="confirmPassword">Confirm password</label>
+          <div class="pw-wrap">
+            <input class="field-input" id="confirmPassword" type="password" placeholder="Repeat your password" autocomplete="new-password"/>
+            <button type="button" class="pw-toggle" id="pwToggle2">SHOW</button>
+          </div>
+          <span class="field-error" id="confirmErr">Passwords do not match.</span>
+        </div>
+
+        <!-- Terms -->
+        <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:6px;">
+          <input type="checkbox" id="terms" style="margin-top:3px; accent-color:var(--accent); width:15px; height:15px; flex-shrink:0; cursor:pointer;"/>
+          <label for="terms" style="font-size:0.78rem; color:var(--text-muted); cursor:pointer; line-height:1.5;">
+            I agree to the <a href="#" style="color:var(--accent);">Terms of Service</a> and <a href="#" style="color:var(--accent);">Privacy Policy</a>.
+          </label>
+        </div>
+        <span class="field-error" id="termsErr" style="margin-bottom:10px;">You must agree to the terms.</span>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Create account</button>
+
+      </form>
+
+      <div class="form-divider"><span>or</span></div>
+
+      <div class="form-switch">
+        Already have an account? <a href="login.html">Log in here</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-logo">◈ Habit<span>Flow</span></span>
+    <span class="footer-copy">© 2025 HabitFlow.</span>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>
