@@ -98,6 +98,29 @@ input { font-family: inherit; }
   color: var(--text-muted);
 }
 
+
+/* ── Session Bar ── */
+.session-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.session-name {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.logout-btn {
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 20px;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.logout-btn:hover { color: var(--danger); border-color: var(--danger); background: rgba(252,129,129,0.07); }
+
 /* ── Main Layout ── */
 .main {
   display: grid;

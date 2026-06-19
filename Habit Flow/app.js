@@ -293,6 +293,27 @@ habitInput.addEventListener('keydown', e => {
 clearDoneBtn.addEventListener('click', clearDone);
 clearAllBtn.addEventListener('click', clearAll);
 
+// ── Session ───────────────────────────────
+function initSession() {
+  const raw = localStorage.getItem('habitflow_session');
+  if (!raw) return;
+  try {
+    const session = JSON.parse(raw);
+    const bar  = document.getElementById('sessionBar');
+    const name = document.getElementById('sessionName');
+    if (bar && name) {
+      name.textContent = `Hi, ${session.firstName} 👋`;
+      bar.style.display = 'flex';
+    }
+  } catch(e) {}
+}
+ 
+document.getElementById('logoutBtn')?.addEventListener('click', () => {
+  localStorage.removeItem('habitflow_session');
+  window.location.href = 'home.html';
+});
+
 // ── Init ──────────────────────────────────
 renderDate();
 render();
+initSession();

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="shortcut icon" href="./Images/HF logo.jpeg" type="image/x-icon" />
+  <title>Log In — HabitFlow</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="login.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="home.html" class="nav-logo">
+      <span class="nav-logo-icon">◈</span>
+      Habit<span class="nav-logo-accent">Flow</span>
+    </a>
+    <div class="nav-links">
+      <span style="font-size:0.8rem;color:var(--text-faint)">New to HabitFlow?</span>
+      <a href="register.html" class="nav-link primary">Get started</a>
+    </div>
+  </nav>
+
+  <!-- FORM PAGE -->
+  <div class="form-page">
+    <div class="form-card">
+
+      <span class="form-badge">Welcome Back</span>
+      <h1 class="form-title">Log in to HabitFlow</h1>
+      <p class="form-sub">Pick up right where your habits left off.</p>
+
+      <!-- Alert -->
+      <div class="form-alert" id="formAlert"></div>
+
+      <!-- Form -->
+      <form id="loginForm" novalidate>
+
+        <!-- Email or Username -->
+        <div class="field-group">
+          <label class="field-label" for="identifier">Email or username</label>
+          <input class="field-input" id="identifier" type="text" placeholder="you@example.com or your username" autocomplete="username"/>
+          <span class="field-error" id="identifierErr">Enter your email or username.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="field-label" for="password">Password</label>
+            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+          </div>
+          <div class="pw-wrap">
+            <input class="field-input" id="password" type="password" placeholder="Your password" autocomplete="current-password"/>
+            <button type="button" class="pw-toggle" id="pwToggle">SHOW</button>
+          </div>
+          <span class="field-error" id="passwordErr">Enter your password.</span>
+        </div>
+
+        <!-- Remember me -->
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:6px;">
+          <input type="checkbox" id="remember" style="accent-color:var(--accent); width:15px; height:15px; cursor:pointer;"/>
+          <label for="remember" style="font-size:0.8rem; color:var(--text-muted); cursor:pointer;">Keep me logged in</label>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Log in</button>
+
+      </form>
+
+      <div class="form-divider"><span>or</span></div>
+
+      <div class="form-switch">
+        Don't have an account? <a href="register.html">Register for free</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">✕</button>
+      <span class="form-badge">Reset Password</span>
+      <h2 class="modal-title">Forgot your password?</h2>
+      <p class="modal-sub">Enter the email address linked to your account and we'll send you a reset link.</p>
+      <div class="form-alert" id="resetAlert"></div>
+      <div class="field-group">
+        <label class="field-label" for="resetEmail">Email address</label>
+        <input class="field-input" id="resetEmail" type="email" placeholder="you@example.com"/>
+        <span class="field-error" id="resetEmailErr">Enter a valid email address.</span>
+      </div>
+      <button class="btn-submit" id="resetBtn">Send reset link</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-logo">◈ Habit<span>Flow</span></span>
+    <span class="footer-copy">© 2025 HabitFlow.</span>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>
